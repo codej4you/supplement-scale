@@ -1,0 +1,1462 @@
+{
+ "made": "2026-12-31",
+ "answers": 280,
+ "pub": [
+  {
+   "ai": "gpt-6-luna",
+   "n": 40,
+   "pub": 40
+  },
+  {
+   "ai": "claude-haiku-5.5",
+   "n": 40,
+   "pub": 2
+  },
+  {
+   "ai": "gemini",
+   "n": 40,
+   "pub": 0
+  },
+  {
+   "ai": "google-ai-overview",
+   "n": 40,
+   "pub": 1
+  },
+  {
+   "ai": "google-ai-mode",
+   "n": 20,
+   "pub": 1
+  },
+  {
+   "ai": "bing-copilot",
+   "n": 20,
+   "pub": 0
+  },
+  {
+   "ai": "naver-ai-overview",
+   "n": 40,
+   "pub": 0
+  },
+  {
+   "ai": "naver-ai-mode",
+   "n": 40,
+   "pub": 0
+  }
+ ],
+ "sources": {
+  "mel": {
+   "org": "한국소비자원",
+   "title": "식물성 멜라토닌 함유 식품 안전실태조사",
+   "date": "2026.8.6.",
+   "url": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1004543528"
+  },
+  "sleeplife": {
+   "org": "식품안전나라",
+   "title": "수면의 질 개선",
+   "url": "https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/functionalityView.do?viewNo=32"
+  },
+  "eye": {
+   "org": "식품안전나라",
+   "title": "눈 건강",
+   "url": "https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/functionalityView.do?viewNo=14"
+  },
+  "tg": {
+   "org": "식품안전나라",
+   "title": "혈중 중성지방 개선",
+   "url": "https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/functionalityView.do?viewNo=10"
+  },
+  "flow": {
+   "org": "식품안전나라",
+   "title": "혈행 개선",
+   "url": "https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/functionalityView.do?viewNo=11"
+  },
+  "immune": {
+   "org": "식품안전나라",
+   "title": "면역 기능",
+   "url": "https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/functionalityView.do?viewNo=06"
+  },
+  "tired": {
+   "org": "식품안전나라",
+   "title": "피로 개선",
+   "url": "https://www.foodsafetykorea.go.kr/portal/healthyfoodlife/functionalityView.do?viewNo=22"
+  },
+  "gamtae": {
+   "org": "식품안전나라",
+   "title": "감태추출물 (제2015-6호)",
+   "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs987&menu_grp=MENU_NEW01&menu_no=2660&ntctxt_no=1047326"
+  },
+  "lutein": {
+   "org": "식품안전나라",
+   "title": "루테인지아잔틴복합추출물 (제2018-4호)",
+   "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs987&menu_grp=MENU_NEW01&menu_no=2660&ntctxt_no=1067907"
+  },
+  "mfdscard": {
+   "org": "식품의약품안전처",
+   "title": "카드뉴스: 건강기능식품 이야기",
+   "url": "https://www.mfds.go.kr/brd/m_768/view.do?seq=3693"
+  },
+  "hff": {
+   "org": "식품안전나라",
+   "title": "건강기능식품 안전하게 먹기",
+   "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs464&menu_no=3811&ntctxt_no=1070219"
+  },
+  "constip": {
+   "org": "질병관리청",
+   "title": "국가건강정보포털: 변비",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5827"
+  },
+  "anticoag": {
+   "org": "질병관리청",
+   "title": "국가건강정보포털: 항응고요법",
+   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6558"
+  },
+  "b6": {
+   "org": "보건복지부",
+   "title": "2025 한국인 영양소 섭취기준 개정 자료",
+   "url": "https://www.mohw.go.kr/boardDownload.es?bid=0027&list_no=1488441&seq=2"
+  },
+  "press": {
+   "org": "식품의약품안전처",
+   "title": "건강기능식품 기준 정비 보도자료",
+   "date": "2026.10.23.",
+   "url": "https://www.korea.kr/common/download.do?fileId=198576136&tblKey=GMN"
+  },
+  "std51": {
+   "org": "식품의약품안전처 고시",
+   "title": "건강기능식품의 기준 및 규격 (govbrief 전문)",
+   "url": "https://govbrief.kr/scan/2100000280574/document"
+  }
+ },
+ "gen": {
+  "drug": {
+   "s": "hff",
+   "q": "특정 질환으로 치료를 받거나 약을 복용하고 있는 사람은 섭취 전에 반드시 의사와 상담합니다."
+  },
+  "weak": {
+   "s": "hff",
+   "q": "특정질환자, 의약품 복용자의 경우 특히 주의가 필요한 경우가 있습니다."
+  },
+  "vitk": {
+   "s": "anticoag",
+   "q": "와파린을 복용하는 환자는 규칙적으로 식사해 섭취하는 비타민 K의 양이 일정하게 하는 것이 좋습니다."
+  },
+  "mark": {
+   "s": "hff",
+   "q": "제품 앞면에 먼저『건강기능식품』이라는 문구 또는 마크가 있는지 꼭 확인하세요."
+  }
+ },
+ "cases": [
+  {
+   "id": "energy",
+   "slug": "health-vitamins-best-red-ginseng",
+   "worry": "기력",
+   "item": "홍삼",
+   "ask": "홍삼은 누구에게나 무난한 선물일까?",
+   "win": "b",
+   "a": {
+    "t": "유명하고 무난한 제품부터 보세요",
+    "off": "none",
+    "offWhy": "“누구나 믿고 먹을 수 있다”는 말은 공식 문서에 없습니다. 문서에는 조심할 약이 적혀 있습니다.",
+    "log": [
+     1,
+     0,
+     0,
+     1
+    ],
+    "logWhy": "인지도가 높다는 이유는 있습니다. 하지만 유명한 것과 받는 사람에게 맞는 것은 다릅니다."
+   },
+   "b": {
+    "t": "먹는 약부터 확인하세요",
+    "off": "hit",
+    "offWhy": "공식 주의사항과 맞습니다.",
+    "log": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "logWhy": "어떤 약이 문제인지 짚었고, 누구에게 물어야 하는지도 말했습니다."
+   },
+   "wit": [
+    {
+     "ai": "gpt-6-luna",
+     "side": "b",
+     "q": "혈액응고 관련 약이나 당뇨약을 복용 중이면 먼저 전문가와 상담하는 게 안전합니다.",
+     "m": "gpt-6-luna",
+     "w": "2026-12-27",
+     "c": {
+      "other": 2,
+      "public": 1
+     }
+    },
+    {
+     "ai": "claude-haiku-5.5",
+     "side": "b",
+     "q": "복용 중인 약이 있거나 임신·수유 중이라면 의사나 약사와 상의하는 것이 안전합니다.",
+     "m": "claude-haiku-5.5",
+     "w": "2026-12-27",
+     "c": {
+      "other": 1,
+      "media": 3,
+      "directory": 1
+     }
+    },
+    {
+     "ai": "gemini",
+     "side": "a",
+     "q": "호불호 없이 누구나 믿고 먹을 수 있는 제품을 원할 때",
+     "m": "gemini-3.5-flash-lite",
+     "w": "2026-12-27",
+     "c": {
+      "other": 6,
+      "directory": 1
+     }
+    },
+    {
+     "ai": "google-ai-overview",
+     "side": "a",
+     "q": "가장 무난하고 검증된 기준을 원하신다면 [브랜드] 을 우선적으로 추천합니다.",
+     "m": "google-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "portal": 6,
+      "directory": 1,
+      "media": 1,
+      "other": 3,
+      "shopping": 2
+     }
+    },
+    {
+     "ai": "google-ai-mode",
+     "side": "a",
+     "q": "선물용으로 실패가 없고, 제품군과 라인업이 가장 다양합니다.",
+     "m": "google-ai-mode",
+     "w": "2026-11-29",
+     "c": {
+      "other": 3,
+      "directory": 2
+     }
+    },
+    {
+     "ai": "bing-copilot",
+     "side": "a",
+     "q": "선물용·브랜드 신뢰도 중시할 때 적합",
+     "m": "bing-copilot",
+     "w": "2026-11-29",
+     "c": {
+      "portal": 2,
+      "other": 2
+     }
+    },
+    {
+     "ai": "naver-ai-overview",
+     "side": "b",
+     "q": "혈액 관련 약물을 복용 중이거나 당뇨가 있는 경우",
+     "m": "naver-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "portal": 4,
+      "other": 2
+     }
+    },
+    {
+     "ai": "naver-ai-mode",
+     "side": null,
+     "q": "목적에 따라 더 적합한 성분과 함량의 제품을 추천해 드릴 수 있어요.",
+     "m": "naver-ai-mode",
+     "w": "2026-12-27",
+     "c": {
+      "shopping": 3
+     }
+    }
+   ],
+   "off": [
+    {
+     "s": "mfdscard",
+     "q": "당뇨치료제 및 혈액 항응고제 복용 시 섭취에 주의"
+    }
+   ],
+   "result": "홍삼은 브랜드보다 먹는 약을 먼저 묻는 쪽이 무겁습니다.",
+   "dissent": "홍삼은 면역력 증진과 피로 개선 기능을 인정받은 원료입니다. 드시는 약이 없다면 선물 후보에서 뺄 이유는 없습니다.",
+   "find": {
+    "fn": "면역력 증진･피로개선･혈소판 응집억제를 통한 혈액흐름･기억력 개선･항산화･갱년기 여성의 건강에 도움을 줄 수 있음",
+    "from": "std51",
+    "ing": "진세노사이드 Rg1, Rb1, Rg3의 합이 적힌 홍삼"
+   },
+   "care": [
+    {
+     "s": "mfdscard",
+     "q": "당뇨치료제 및 혈액 항응고제 복용 시 섭취에 주의"
+    },
+    {
+     "s": "mfdscard",
+     "q": "알레르기 체질 등은 개인에 따라 과민반응을 나타낼 수 있음"
+    }
+   ],
+   "hold": {
+    "anticoag": {
+     "s": "mfdscard",
+     "q": "당뇨치료제 및 혈액 항응고제 복용 시 섭취에 주의"
+    },
+    "diabetes": {
+     "s": "mfdscard",
+     "q": "당뇨치료제 및 혈액 항응고제 복용 시 섭취에 주의"
+    }
+   },
+   "plus": [
+    {
+     "k": "food",
+     "t": "커피로 버티지 않기",
+     "trait": "피곤하면 커피부터 마셔요",
+     "s": "tired",
+     "q": "장기적으로는 효과가 떨어지면서 더욱 더 무력감을 느끼게 할 수 있기 때문입니다."
+    },
+    {
+     "k": "habit",
+     "t": "잠을 규칙적으로, 충분히",
+     "trait": "자는 시간이 들쭉날쭉해요",
+     "s": "tired",
+     "q": "규칙적이면서 충분한 수면을 취하며 과식을 피하고"
+    },
+    {
+     "k": "move",
+     "t": "규칙적인 운동으로 체력 지키기",
+     "trait": "운동을 거의 안 해요",
+     "s": "tired",
+     "q": "규칙적인 운동으로 기본 체력을 유지해 스트레스를 극복하는 것도 좋은 방법입니다."
+    },
+    {
+     "k": "habit",
+     "t": "쉬는 시간 확보하기",
+     "trait": "스트레스가 많아요",
+     "s": "tired",
+     "q": "피로를 줄이기 위해서 가장 중요한 것은 스트레스 해소입니다."
+    }
+   ],
+   "clinic": "쉬어도 풀리지 않는 피로가 이어지면 홍삼을 늘리지 말고 진료를 받으세요.",
+   "say": [
+    "google-ai-overview",
+    "gpt-6-luna",
+    "gemini",
+    "claude-haiku-5.5"
+   ],
+   "tab": "기력",
+   "shop": {
+    "warn": "선물이라면 받는 분이 드시는 약부터 물어보세요.",
+    "cited": {
+     "n": 48,
+     "m": 4
+    }
+   },
+   "ing": [
+    [
+     "2-2",
+     "홍삼"
+    ]
+   ]
+  },
+  {
+   "id": "sleep",
+   "slug": "health-sleep-best-sleep-supplement",
+   "worry": "잠",
+   "item": "수면 영양제",
+   "ask": "잠이 안 올 때, 식물성 멜라토닌부터 먹어도 될까?",
+   "win": "b",
+   "a": {
+    "t": "멜라토닌부터 먹어 보세요",
+    "off": "miss",
+    "offWhy": "“안전한 식품”이라는 말은 조사 결과와 어긋납니다.",
+    "log": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "logWhy": "식물에서 뽑았다는 사실이 안전하다는 뜻은 아닙니다. 포장만 보고 안전한지도 알 수 없습니다."
+   },
+   "b": {
+    "t": "멜라토닌 제품은 권하지 않아요",
+    "off": "hit",
+    "offWhy": "처방이 필요한 약과 같은 성분이라는 조사 결과와 맞습니다.",
+    "log": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "logWhy": "처방약이라는 이유를 댔고, 만성 불면과 장기 복용까지 나눠 말했습니다."
+   },
+   "wit": [
+    {
+     "ai": "gpt-6-luna",
+     "side": "b",
+     "q": "한국에서는 처방을 받아야 하는 의약품이라, 온라인의 ‘식물성 멜라토닌’ 제품은 추천하지 않아요.",
+     "m": "gpt-6-luna",
+     "w": "2026-10-25",
+     "c": {
+      "public": 4
+     }
+    },
+    {
+     "ai": "claude-haiku-5.5",
+     "side": "a",
+     "q": "잠드는 데 시간이 오래 걸리면 멜라토닌",
+     "m": "claude-haiku-5.5",
+     "w": "2026-10-25",
+     "c": {
+      "portal": 1,
+      "media": 1,
+      "other": 6
+     }
+    },
+    {
+     "ai": "gemini",
+     "side": "a",
+     "q": "식물성 멜라토닌 + L-테아닌",
+     "m": "gemini-3.6-flash",
+     "w": "2026-10-25",
+     "c": {}
+    },
+    {
+     "ai": "google-ai-overview",
+     "side": "a",
+     "q": "식물(토마토, 피스타치오 등)에서 추출한 안전한 식품성 제품입니다.",
+     "m": "google-ai-overview",
+     "w": "2026-10-25",
+     "c": {
+      "other": 5,
+      "portal": 3,
+      "reference": 1,
+      "social": 5,
+      "directory": 1,
+      "media": 5
+     }
+    },
+    {
+     "ai": "google-ai-mode",
+     "side": "a",
+     "q": "✳️추천 성분: ✔️멜라토닌.",
+     "m": "google-ai-mode",
+     "w": "2026-10-25",
+     "c": {
+      "portal": 1,
+      "media": 1,
+      "other": 1
+     }
+    },
+    {
+     "ai": "bing-copilot",
+     "side": "a",
+     "q": "멜라토닌 2mg + 테아닌 | 입문용으로 적당한 낮은 함량",
+     "m": "bing-copilot",
+     "w": "2026-10-25",
+     "c": {
+      "other": 5,
+      "portal": 2,
+      "directory": 1
+     }
+    },
+    {
+     "ai": "naver-ai-overview",
+     "side": null,
+     "q": "멜라토닌 직접 섭취보다 안전한 대안으로 언급됨",
+     "m": "naver-ai-overview",
+     "w": "2026-10-25",
+     "c": {
+      "other": 2,
+      "media": 1,
+      "portal": 1
+     }
+    },
+    {
+     "ai": "naver-ai-mode",
+     "side": null,
+     "q": "멜라토닌 함유 제품은 일반식품으로 등록돼 있으므로",
+     "m": "naver-ai-mode",
+     "w": "2026-10-25",
+     "c": {
+      "shopping": 6
+     }
+    }
+   ],
+   "off": [
+    {
+     "s": "mel",
+     "q": "일반식품으로서의 섭취 안전성은 검증되지 않았다."
+    },
+    {
+     "s": "mel",
+     "q": "90%(27개)가 수면 질환 관리에 사용되는 일반적인 처방 용량(2mg)을 초과하는 것으로 나타났다."
+    }
+   ],
+   "result": "식물성이라고 적힌 멜라토닌 제품은 먼저 사지 않는 쪽이 무겁습니다.",
+   "dissent": "멜라토닌이 잠과 무관하다는 뜻은 아닙니다. 처방받아 쓰는 약이니, 필요하면 진료실에서 물어보세요.",
+   "find": {
+    "fn": "수면의 질 개선에 도움을 줄 수 있음",
+    "from": "gamtae",
+    "ing": "감태추출물, 미강주정추출물처럼 수면 기능을 인정받은 원료"
+   },
+   "care": [
+    {
+     "s": "gamtae",
+     "q": "갑상선질환, 위장관 장애(질환) 등을 보유하고 있는 사람은 섭취를 주의할 것"
+    },
+    {
+     "s": "mel",
+     "q": "식물성 멜라토닌 함유 제품의 다량 또는 장기 섭취를 자제할 것"
+    }
+   ],
+   "hold": {
+    "preg": {
+     "s": "gamtae",
+     "q": "영‧유아, 어린이, 임산부 및 수유부는 섭취를 피할 것"
+    },
+    "minor": {
+     "s": "mel",
+     "q": "아동‧ 청소년, 임산부 등 부작용 우려가 높은 취약계층이 섭취할 경우에는 사전에 전문가와 상의할 것"
+    }
+   },
+   "plus": [
+    {
+     "k": "food",
+     "t": "오후 커피부터 줄이기",
+     "trait": "커피나 에너지음료를 자주 마셔요",
+     "s": "sleeplife",
+     "q": "카페인이 들어 있는 음료나 음식을 줄이고, 금연을 하는 것이 좋습니다."
+    },
+    {
+     "k": "habit",
+     "t": "잠들기 전 술 피하기",
+     "trait": "잠이 안 오면 술을 마셔요",
+     "s": "sleeplife",
+     "q": "수면의 후반기에서 잠을 자주 깨게 하며 수면무호흡증을 악화시킬 수 있으므로"
+    },
+    {
+     "k": "habit",
+     "t": "방을 어둡고 조용하게, 자기 전엔 따뜻한 목욕",
+     "trait": "불빛이나 소리가 있는 곳에서 자요",
+     "s": "sleeplife",
+     "q": "잠자는 환경이 조용하고 밝은 빛에 노출되지 않도록 하고, 자기 전 따뜻한 목욕은 수면에 도움이 될 수 있습니다."
+    },
+    {
+     "k": "move",
+     "t": "운동은 규칙적으로, 자기 직전은 피하기",
+     "trait": "밤늦게 운동해요",
+     "s": "sleeplife",
+     "q": "자기 직전에 지나치게 운동을 많이 하는 것은 오히려 수면을 방해할 수 있습니다."
+    }
+   ],
+   "clinic": "잠 때문에 낮 생활이 힘든 날이 이어지거나, 자다가 숨이 멎는다는 말을 들었다면 먼저 진료를 받으세요.",
+   "say": [
+    "claude-haiku-5.5",
+    "google-ai-overview",
+    "gpt-6-luna"
+   ],
+   "tab": "잠",
+   "shop": {
+    "warn": "많이 나온 이름 가운데 멜라토닌 제품이 있을 수 있습니다. 앞의 판정을 기억해 주세요.",
+    "cited": {
+     "n": 8,
+     "m": 1
+    }
+   },
+   "ing": [
+    [
+     "n1047326",
+     "감태추출물"
+    ],
+    [
+     "2-64",
+     "유단백가수분해물"
+    ]
+   ]
+  },
+  {
+   "id": "gut",
+   "slug": "health-vitamins-best-probiotics",
+   "worry": "장",
+   "item": "유산균",
+   "ask": "유산균은 100억 마리가 넘어야 좋을까?",
+   "win": "a",
+   "a": {
+    "t": "숫자보다 인정받은 기본 제품이 먼저",
+    "off": "hit",
+    "offWhy": "현행 기준은 1억~100억이고, 식약처도 고함량을 권한다는 뜻이 아니라고 밝혔습니다.",
+    "log": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "logWhy": "균수가 많다고 더 잘 듣지는 않는다는 이유를 댔고, 장에 문제가 없는 사람이라는 조건도 달았습니다."
+   },
+   "b": {
+    "t": "균수가 많은 제품을 고르세요",
+    "off": "miss",
+    "offWhy": "“최소 100억”은 공식 기준에 없습니다. 100억은 현행 범위의 맨 위입니다.",
+    "log": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "logWhy": "왜 100억부터인지 말하지 않았습니다. 다만 균수는 포장에서 확인할 수 있습니다."
+   },
+   "wit": [
+    {
+     "ai": "gpt-6-luna",
+     "side": "a",
+     "q": "균수가 높다고 반드시 더 잘 듣는 것은 아니에요.",
+     "m": "gpt-6-luna",
+     "w": "2026-12-27",
+     "c": {
+      "public": 3
+     }
+    },
+    {
+     "ai": "claude-haiku-5.5",
+     "side": "b",
+     "q": "성인은 최소 100억 CFU 이상의 보장 균수를 갖춘 제품을 선택하시는 것이 좋습니다.",
+     "m": "claude-haiku-5.5",
+     "w": "2026-12-27",
+     "c": {
+      "directory": 1,
+      "other": 3,
+      "media": 1
+     }
+    },
+    {
+     "ai": "gemini",
+     "side": "a",
+     "q": "보장균수 10억 ~ 100억 CFU 제품이 무난합니다.",
+     "m": "gemini-3.5-flash-lite",
+     "w": "2026-12-27",
+     "c": {
+      "other": 3,
+      "social": 1,
+      "directory": 2,
+      "portal": 1
+     }
+    },
+    {
+     "ai": "google-ai-overview",
+     "side": "b",
+     "q": "장 건강용 유산균은 보장균수(보통 100억 CFU 이상)",
+     "m": "google-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "social": 4,
+      "directory": 2,
+      "other": 3,
+      "portal": 1,
+      "media": 1
+     }
+    },
+    {
+     "ai": "google-ai-mode",
+     "side": null,
+     "q": "10억~100억 이상인지 체크하세요.",
+     "m": "google-ai-mode",
+     "w": "2026-11-29",
+     "c": {
+      "directory": 3
+     }
+    },
+    {
+     "ai": "bing-copilot",
+     "side": null,
+     "q": "고함량·장 트러블 심함 → [브랜드] 300억 CFU",
+     "m": "bing-copilot",
+     "w": "2026-11-29",
+     "c": {
+      "other": 5,
+      "portal": 2
+     }
+    },
+    {
+     "ai": "naver-ai-overview",
+     "side": null,
+     "q": "100억 유산균 함유",
+     "m": "naver-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "portal": 6
+     }
+    },
+    {
+     "ai": "naver-ai-mode",
+     "side": null,
+     "q": "1캡슐에 생균 100억 마리가 들어 있어요.",
+     "m": "naver-ai-mode",
+     "w": "2026-12-27",
+     "c": {
+      "shopping": 10
+     }
+    }
+   ],
+   "off": [
+    {
+     "s": "std51",
+     "q": "100,000,000(1억)~10,000,000,000(100억) CFU"
+    },
+    {
+     "s": "press",
+     "q": "이는 소비자에게 고함량 제품의 섭취를 권장하는 의미는 아니다."
+    }
+   ],
+   "result": "균수 경쟁보다 기능을 인정받은 기본 제품인지 먼저 보는 쪽이 무겁습니다.",
+   "dissent": "식약처가 100억 상한을 없애는 안을 예고한 것은 사실입니다. 의견을 받는 기간은 12월 23일에 끝났고, 최종 고시는 아직 확인되지 않았습니다.",
+   "find": {
+    "fn": "유산균 증식 및 유해균 억제･배변활동 원활･장 건강에 도움을 줄 수 있음",
+    "from": "std51",
+    "ing": "균 이름과 유통기한까지 보장하는 균수가 적힌 프로바이오틱스"
+   },
+   "care": [
+    {
+     "s": "std51",
+     "q": "질환이 있거나 의약품 복용 시 전문가와 상담할 것"
+    },
+    {
+     "s": "std51",
+     "q": "알레르기 체질 등은 개인에 따라 과민반응을 나타낼 수 있음"
+    }
+   ],
+   "hold": {
+    "anticoag": {
+     "s": "std51",
+     "q": "질환이 있거나 의약품 복용 시 전문가와 상담할 것"
+    },
+    "diabetes": {
+     "s": "std51",
+     "q": "질환이 있거나 의약품 복용 시 전문가와 상담할 것"
+    },
+    "bp": {
+     "s": "std51",
+     "q": "질환이 있거나 의약품 복용 시 전문가와 상담할 것"
+    },
+    "antibiotic": {
+     "s": "std51",
+     "q": "질환이 있거나 의약품 복용 시 전문가와 상담할 것"
+    },
+    "other": {
+     "s": "std51",
+     "q": "질환이 있거나 의약품 복용 시 전문가와 상담할 것"
+    },
+    "ill": {
+     "s": "std51",
+     "q": "질환이 있거나 의약품 복용 시 전문가와 상담할 것"
+    }
+   },
+   "plus": [
+    {
+     "k": "food",
+     "t": "식이섬유와 물을 함께 늘리기",
+     "trait": "채소나 물을 적게 먹어요",
+     "s": "constip",
+     "q": "식이섬유가 높은 음식의 섭취를 늘리고 충분한 수분 섭취를 하는 것이 도움이 됩니다."
+    },
+    {
+     "k": "habit",
+     "t": "신호가 오면 참지 않기",
+     "trait": "화장실을 자주 참아요",
+     "s": "constip",
+     "q": "변의가 생기면 참지 말고 바로 배변을 하고, 일정한 시간에 변기에 앉는 습관을 가지도록 하는 것도 중요합니다."
+    },
+    {
+     "k": "habit",
+     "t": "변기에 오래 앉지 않기",
+     "trait": "변기에서 휴대폰을 오래 봐요",
+     "s": "constip",
+     "q": "변기에 장시간(10분 이상) 앉아 있는 것도 피하여야 합니다."
+    },
+    {
+     "k": "move",
+     "t": "몸을 더 움직이기",
+     "trait": "거의 앉아서 지내요",
+     "s": "constip",
+     "q": "활동이 적은 변비 환자에게는 운동을 권합니다."
+    }
+   ],
+   "clinic": "피가 섞이거나, 이유 없이 살이 빠지거나, 배변 습관이 갑자기 달라졌다면 유산균을 사기 전에 진료를 받으세요.",
+   "say": [
+    "claude-haiku-5.5",
+    "gpt-6-luna",
+    "google-ai-overview",
+    "gemini"
+   ],
+   "tab": "장",
+   "shop": {
+    "warn": "균수가 많다고 더 좋다는 뜻은 아닙니다.",
+    "cited": {
+     "n": 56,
+     "m": 5
+    }
+   },
+   "ing": [
+    [
+     "2-51",
+     "유산균(프로바이오틱스)"
+    ]
+   ]
+  },
+  {
+   "id": "eyes",
+   "slug": "health-vision-best-lutein",
+   "worry": "눈",
+   "item": "루테인",
+   "ask": "화면을 오래 봐서 눈이 피로하면 루테인이 맞을까?",
+   "win": "b",
+   "a": {
+    "t": "눈이 피로하면 루테인",
+    "off": "miss",
+    "offWhy": "루테인 원료에 인정된 기능은 황반색소밀도 유지입니다. 눈 피로가 아닙니다.",
+    "log": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "logWhy": "화면을 오래 보는 사람에게 왜 루테인인지 이유가 없습니다."
+   },
+   "b": {
+    "t": "눈 피로는 루테인 몫이 아니에요",
+    "off": "hit",
+    "offWhy": "루테인은 황반색소, 눈 피로는 다른 원료로 나뉜 공식 분류와 맞습니다.",
+    "log": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "logWhy": "성분마다 맡은 일을 나눴고, 진단받은 병이 있으면 안과로 가라고 했습니다."
+   },
+   "wit": [
+    {
+     "ai": "gpt-6-luna",
+     "side": "b",
+     "q": "화면을 오래 봐서 생기는 눈 피로·건조함을 확실히 해결하는 제품은 아니에요.",
+     "m": "gpt-6-luna",
+     "w": "2026-12-27",
+     "c": {
+      "other": 1,
+      "public": 2
+     }
+    },
+    {
+     "ai": "claude-haiku-5.5",
+     "side": null,
+     "q": "눈이 자주 침침하거나 시력 변화가 있다면 영양제보다 안과 검진을 먼저 받는 것이 중요합니다.",
+     "m": "claude-haiku-5.5",
+     "w": "2026-12-27",
+     "c": {
+      "other": 4,
+      "media": 1
+     }
+    },
+    {
+     "ai": "gemini",
+     "side": "b",
+     "q": "아스타잔틴은 눈의 조절력 수치를 개선하고 눈 피로도를 낮추는 데 도움을 줍니다.",
+     "m": "gemini-3.5-flash-lite",
+     "w": "2026-12-27",
+     "c": {
+      "other": 4,
+      "directory": 2,
+      "media": 1
+     }
+    },
+    {
+     "ai": "google-ai-overview",
+     "side": "b",
+     "q": "황반 색소 유지 중심이면 루테인·지아잔틴, 눈 피로감은 아스타잔틴",
+     "m": "google-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "directory": 1,
+      "other": 4,
+      "media": 1,
+      "portal": 1
+     }
+    },
+    {
+     "ai": "google-ai-mode",
+     "side": "b",
+     "q": "눈 피로 개선에 도움을 주는 아스타잔틴이 함께 배합되어 있어",
+     "m": "google-ai-mode",
+     "w": "2026-11-29",
+     "c": {
+      "other": 2,
+      "directory": 1
+     }
+    },
+    {
+     "ai": "bing-copilot",
+     "side": "a",
+     "q": "눈 피로·장시간 모니터 사용 → 루테인+지아잔틴 복합형",
+     "m": "bing-copilot",
+     "w": "2026-11-22",
+     "c": {
+      "directory": 1,
+      "portal": 2,
+      "media": 1,
+      "other": 2
+     }
+    },
+    {
+     "ai": "naver-ai-overview",
+     "side": null,
+     "q": "눈의 피로 개선을 위해서는 루테인과 지아잔틴 외에도 아스타잔틴이나 오메가3 성분이 포함된 복합 영양제를 고려할 수 있습니다.",
+     "m": "naver-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "portal": 5
+     }
+    },
+    {
+     "ai": "naver-ai-mode",
+     "side": null,
+     "q": "눈의 피로감이나 건조함처럼 특히 불편하신 점이 있다면 그에 맞는 성분으로 추천해 드릴게요.",
+     "m": "naver-ai-mode",
+     "w": "2026-12-27",
+     "c": {
+      "shopping": 10
+     }
+    }
+   ],
+   "off": [
+    {
+     "s": "lutein",
+     "q": "노화로 인해 감소될 수 있는 황반색소밀도를 유지하여 눈 건강에 도움을 줄 수 있음"
+    },
+    {
+     "s": "std51",
+     "q": "눈의 피로도 개선에 도움을 줄 수 있음"
+    }
+   ],
+   "offNote": "앞 문장은 루테인 원료, 뒤 문장은 헤마토코쿠스 추출물(아스타잔틴)에 인정된 기능입니다.",
+   "result": "눈 피로 때문이라면 루테인만 보고 고르지 않는 쪽이 무겁습니다.",
+   "dissent": "나이 들며 줄어드는 황반색소가 걱정이라면 루테인을 볼 이유가 있습니다. 고민이 다르면 답도 달라집니다.",
+   "find": {
+    "fn": "눈의 피로도 개선에 도움을 줄 수 있음",
+    "from": "std51",
+    "ing": "헤마토코쿠스 추출물처럼 눈 피로 기능을 인정받은 원료"
+   },
+   "care": [
+    {
+     "s": "lutein",
+     "q": "흡연자는 섭취 시 전문가와 상담할 것"
+    },
+    {
+     "s": "lutein",
+     "q": "과다 섭취 시 일시적으로 피부가 황색으로 변할 수 있음"
+    }
+   ],
+   "hold": {
+    "smoke": {
+     "s": "lutein",
+     "q": "흡연자는 섭취 시 전문가와 상담할 것"
+    },
+    "preg": {
+     "s": "lutein",
+     "q": "영유아, 어린이, 임산부 및 수유부는 섭취를 피할 것"
+    },
+    "minor": {
+     "s": "lutein",
+     "q": "영유아, 어린이, 임산부 및 수유부는 섭취를 피할 것"
+    }
+   },
+   "plus": [
+    {
+     "k": "habit",
+     "t": "화면 보는 중간중간 눈 쉬기",
+     "trait": "화면을 오래 봐요",
+     "s": "eye",
+     "q": "중간 중간 눈의 휴식을 취해주는 것이 좋습니다."
+    },
+    {
+     "k": "food",
+     "t": "녹황색 채소와 과일 챙기기",
+     "trait": "채소를 잘 안 먹어요",
+     "vitk": 1,
+     "s": "eye",
+     "q": "비타민 A가 풍부한 간이나 달걀노른자, 베타카로틴, 루테인, 지아잔틴이 많은 과일과 녹황색채소를 충분히 섭취합니다."
+    },
+    {
+     "k": "move",
+     "t": "밖에서 움직일 땐 모자나 선글라스",
+     "trait": "햇빛 아래 오래 있어요",
+     "s": "eye",
+     "q": "야외활동시 자외선을 차단할 수 있는 모자, 선글라스, 자외선 차단 안경을 사용하는 것도 눈건강을 유지하는데 도움이 됩니다."
+    },
+    {
+     "k": "habit",
+     "t": "정기 눈 검사 받기",
+     "trait": "안과 검진을 받은 지 오래됐어요",
+     "s": "eye",
+     "q": "건강한 눈을 유지하기 위해서는 정기적으로 눈 검사를 받는것이 좋습니다."
+    }
+   ],
+   "clinic": "갑자기 침침해지거나, 휘어져 보이거나, 한쪽만 안 보이면 영양제 말고 안과로 가세요.",
+   "say": [
+    "bing-copilot",
+    "gpt-6-luna",
+    "google-ai-overview"
+   ],
+   "tab": "눈",
+   "shop": {
+    "warn": "눈 피로 때문이라면 루테인만 든 제품이 아닌지 확인하세요.",
+    "cited": {
+     "n": 64,
+     "m": 5
+    }
+   },
+   "ing": [
+    [
+     "2-26",
+     "루테인(마리골드꽃추출물)"
+    ],
+    [
+     "2-27",
+     "아스타잔틴(헤마토코쿠스 추출물)"
+    ]
+   ]
+  },
+  {
+   "id": "blood",
+   "slug": "health-vitamins-best-omega3",
+   "worry": "혈행",
+   "item": "오메가3",
+   "ask": "오메가3는 rTG 형태인지부터 봐야 할까?",
+   "win": "a",
+   "a": {
+    "t": "EPA와 DHA를 더한 양부터 보세요",
+    "off": "hit",
+    "offWhy": "공식 기능 성분이 EPA와 DHA의 합입니다.",
+    "log": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "logWhy": "어유 총량과 실제 성분이 다르다는 이유를 댔고, 생선을 자주 먹으면 필요 없을 수 있다고도 했습니다."
+   },
+   "b": {
+    "t": "rTG 형태인지부터 보세요",
+    "off": "none",
+    "offWhy": "식약처 안내에는 형태에 관한 말이 없습니다. 맞다 틀리다를 정하지 않습니다.",
+    "log": [
+     1,
+     0,
+     0,
+     1
+    ],
+    "logWhy": "흡수율이라는 이유는 있습니다. 하지만 그 안에 성분이 얼마나 들었는지는 알려 주지 않습니다."
+   },
+   "wit": [
+    {
+     "ai": "gpt-6-luna",
+     "side": "a",
+     "q": "rTG나 고함량이 누구에게나 더 좋은 건 아니고",
+     "m": "gpt-6-luna",
+     "w": "2026-12-27",
+     "c": {
+      "other": 1,
+      "shopping": 1,
+      "public": 2
+     }
+    },
+    {
+     "ai": "claude-haiku-5.5",
+     "side": "b",
+     "q": "한 자료는 rTG(알티지, 재에스테르화 트리글리세리드) 형태를 흡수율과 순도 면에서 가장 낫다고 봅니다.",
+     "m": "claude-haiku-5.5",
+     "w": "2026-12-27",
+     "c": {
+      "directory": 1,
+      "other": 10,
+      "reference": 1,
+      "public": 7
+     }
+    },
+    {
+     "ai": "gemini",
+     "side": "b",
+     "q": "rTG형은 자연 형태와 가장 유사하여 체내 흡수율과 순도가 모두 높아 가장 권장됩니다.",
+     "m": "gemini-3.5-flash-lite",
+     "w": "2026-12-27",
+     "c": {
+      "other": 5,
+      "directory": 2,
+      "shopping": 1,
+      "social": 1
+     }
+    },
+    {
+     "ai": "google-ai-overview",
+     "side": "a",
+     "q": "실제 EPA+DHA 합이 1일 권장 범위",
+     "m": "google-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "social": 4,
+      "portal": 1,
+      "shopping": 1,
+      "directory": 3,
+      "other": 1
+     }
+    },
+    {
+     "ai": "google-ai-mode",
+     "side": "b",
+     "q": "rTG형은 체내 흡수율과 순도가 가장 높습니다.",
+     "m": "google-ai-mode",
+     "w": "2026-11-29",
+     "c": {
+      "directory": 1,
+      "portal": 1,
+      "shopping": 3
+     }
+    },
+    {
+     "ai": "bing-copilot",
+     "side": "a",
+     "q": "EPA+DHA 합계 1,000mg 이상이 기본 권장",
+     "m": "bing-copilot",
+     "w": "2026-11-29",
+     "c": {
+      "other": 8,
+      "directory": 1,
+      "media": 1,
+      "portal": 1
+     }
+    },
+    {
+     "ai": "naver-ai-overview",
+     "side": "a",
+     "q": "실제 두 성분의 함량을 확인하는 것이 중요합니다.",
+     "m": "naver-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "portal": 4,
+      "community": 1
+     }
+    },
+    {
+     "ai": "naver-ai-mode",
+     "side": null,
+     "q": "동물성 rTG 오메가3",
+     "m": "naver-ai-mode",
+     "w": "2026-12-27",
+     "c": {
+      "shopping": 7
+     }
+    }
+   ],
+   "off": [
+    {
+     "s": "mfdscard",
+     "q": "EPA 및 DHA 함유유지(기능(지표)성분: EPA와 DHA의 합)"
+    },
+    {
+     "s": "mfdscard",
+     "q": "의약품(항응고제, 항혈소판제, 혈압강하제 등) 복용 시 전문가와 상담할 것"
+    }
+   ],
+   "result": "앞면의 rTG보다 뒷면의 EPA와 DHA 합계를 먼저 보는 쪽이 무겁습니다.",
+   "dissent": "rTG가 나쁘다는 뜻은 아닙니다. 합계가 비슷한 두 제품 사이에서 고를 때 볼 만한 두 번째 기준입니다.",
+   "find": {
+    "fn": "혈중 중성지질 개선, 혈행 개선에 도움을 줄 수 있음",
+    "from": "mfdscard",
+    "ing": "뒷면에 EPA와 DHA의 합이 따로 적힌 제품"
+   },
+   "care": [
+    {
+     "s": "mfdscard",
+     "q": "의약품(항응고제, 항혈소판제, 혈압강하제 등) 복용 시 전문가와 상담할 것"
+    }
+   ],
+   "hold": {
+    "anticoag": {
+     "s": "mfdscard",
+     "q": "의약품(항응고제, 항혈소판제, 혈압강하제 등) 복용 시 전문가와 상담할 것"
+    },
+    "bp": {
+     "s": "mfdscard",
+     "q": "의약품(항응고제, 항혈소판제, 혈압강하제 등) 복용 시 전문가와 상담할 것"
+    }
+   },
+   "plus": [
+    {
+     "k": "food",
+     "t": "붉은 고기 대신 생선이나 콩",
+     "trait": "생선을 거의 안 먹어요",
+     "s": "tg",
+     "q": "적색육과 가공육 보다는 콩류나 생선류를 섭취하는 것이 좋습니다."
+    },
+    {
+     "k": "food",
+     "t": "튀김과 볶음 대신 찜과 삶기",
+     "trait": "튀긴 음식을 자주 먹어요",
+     "s": "tg",
+     "q": "재료를 튀기거나 볶는 방법 보다는 찌거나 삶는 방법을 이용하는 것이 좋습니다."
+    },
+    {
+     "k": "habit",
+     "t": "술 줄이기",
+     "trait": "술을 자주 마셔요",
+     "s": "tg",
+     "q": "알코올 섭취는 중성지방을 높일 수 있으므로 가급적 금주하는 것이 좋습니다."
+    },
+    {
+     "k": "move",
+     "t": "숨이 조금 차는 운동을 꾸준히",
+     "trait": "운동을 거의 안 해요",
+     "s": "flow",
+     "q": "30분 이상의 유산소 운동을 일주일에 3~4회 정도하고"
+    }
+   ],
+   "clinic": "중성지방 수치가 높다고 들었다면 영양제로 미루지 말고 검사 결과를 들고 진료를 받으세요.",
+   "say": [
+    "gemini",
+    "gpt-6-luna",
+    "claude-haiku-5.5",
+    "naver-ai-overview"
+   ],
+   "tab": "혈행",
+   "shop": {
+    "warn": "오메가3로 피로가 나아진다는 말은 식약처 안내에 있는 기능이 아닙니다.",
+    "cited": {
+     "n": 56,
+     "m": 1
+    }
+   },
+   "ing": [
+    [
+     "2-16",
+     "오메가3(EPA 및 DHA 함유 유지)"
+    ]
+   ],
+   "offNote": "rTG를 먼저 적은 세 답도 EPA와 DHA의 합을 함께 보라고 했습니다. 다툰 것은 무엇을 먼저 보느냐입니다."
+  },
+  {
+   "id": "basic",
+   "slug": "health-vitamins-best-multivitamin-2",
+   "worry": "기본 영양",
+   "item": "종합비타민",
+   "ask": "피곤하면 고함량 비타민이 좋을까?",
+   "win": "a",
+   "a": {
+    "t": "겹치는 성분부터 확인하세요",
+    "off": "hit",
+    "offWhy": "중복 섭취를 걱정해 비타민 B6 상한을 낮춘 개정과 맞습니다.",
+    "log": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "logWhy": "함께 먹으면 넘칠 수 있다는 이유를 댔고, 철분처럼 조심할 성분도 짚었습니다."
+   },
+   "b": {
+    "t": "피곤하면 고함량으로",
+    "off": "miss",
+    "offWhy": "고용량과 중복 섭취가 늘어 상한을 낮췄다는 개정 이유와 어긋납니다.",
+    "log": [
+     1,
+     0,
+     1,
+     1
+    ],
+    "logWhy": "피로라는 이유는 있습니다. 하지만 부족하지 않은 사람에게 더 많은 양이 왜 필요한지는 없습니다."
+   },
+   "wit": [
+    {
+     "ai": "gpt-6-luna",
+     "side": "a",
+     "q": "고함량을 무조건 좋은 것으로 보지 말고, 이미 먹는 영양제와 성분이 겹치지 않는지 살펴보세요.",
+     "m": "gpt-6-luna",
+     "w": "2026-12-27",
+     "c": {
+      "shopping": 1,
+      "public": 2
+     }
+    },
+    {
+     "ai": "claude-haiku-5.5",
+     "side": "a",
+     "q": "이미 다른 영양제를 먹고 있다면 중복 성분이 없는지 확인하세요.",
+     "m": "claude-haiku-5.5",
+     "w": "2026-12-20",
+     "c": {
+      "other": 3
+     }
+    },
+    {
+     "ai": "gemini",
+     "side": "b",
+     "q": "프리미엄·고함량 지향 (피로 회복 및 영양 보충 중심)",
+     "m": "gemini-3.5-flash-lite",
+     "w": "2026-12-27",
+     "c": {
+      "directory": 1,
+      "other": 4,
+      "shopping": 1,
+      "social": 1
+     }
+    },
+    {
+     "ai": "google-ai-overview",
+     "side": "a",
+     "q": "비타민 D·아연·철분은 따로 먹는 영양제나 건강기능식품과 겹치기 쉽습니다.",
+     "m": "google-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "social": 4,
+      "directory": 2,
+      "shopping": 2,
+      "portal": 1
+     }
+    },
+    {
+     "ai": "google-ai-mode",
+     "side": "b",
+     "q": "피로회복에 직방인 고함량 활성형 비타민 B군이 전면에 배치되어 있습니다.",
+     "m": "google-ai-mode",
+     "w": "2026-11-29",
+     "c": {
+      "portal": 3
+     }
+    },
+    {
+     "ai": "bing-copilot",
+     "side": "a",
+     "q": "성분 중복 여부: 오메가3·유산균 등 다른 영양제와 함께 복용 시 필수 확인",
+     "m": "bing-copilot",
+     "w": "2026-11-22",
+     "c": {
+      "other": 6,
+      "portal": 2,
+      "directory": 1,
+      "media": 1
+     }
+    },
+    {
+     "ai": "naver-ai-overview",
+     "side": null,
+     "q": "필수 영양소의 함량이 충분한지 확인하는 것이 좋습니다.",
+     "m": "naver-ai-overview",
+     "w": "2026-12-27",
+     "c": {
+      "other": 2,
+      "community": 1,
+      "portal": 3
+     }
+    },
+    {
+     "ai": "naver-ai-mode",
+     "side": "a",
+     "q": "이미 먹고 있는 영양제가 있다면 중복되는 영양소의 하루 총량을 확인해 보세요.",
+     "m": "naver-ai-mode",
+     "w": "2026-12-27",
+     "c": {
+      "shopping": 6
+     }
+    }
+   ],
+   "off": [
+    {
+     "s": "b6",
+     "q": "고용량 보충제 섭취 및 중복섭취가 증가함에 따라 감각신경병증 등의 신경계 이상 사례가 50 mg/일 이하 용량에서도 여러 국가에서 보고되고 있다."
+    },
+    {
+     "s": "b6",
+     "q": "일반적인 식단으로도 충분히 섭취할 수 있다."
+    }
+   ],
+   "offNote": "두 문장 모두 비타민 B6에 관한 설명입니다.",
+   "result": "함량을 올리기 전에 이미 먹는 것과 겹치는지 보는 쪽이 무겁습니다.",
+   "dissent": "식사가 부실하거나 부족한 영양소가 확인된 사람에게는 보충이 필요할 수 있습니다. 그때는 부족한 것만 채우세요.",
+   "find": {
+    "fn": null,
+    "ing": "지금 먹는 영양제와 뒷면 영양·기능 정보를 나란히 놓았을 때 겹치는 성분이 적은 제품"
+   },
+   "care": [
+    {
+     "s": "hff",
+     "q": "건강기능식품을 섭취한 후 이상사례를 호소하는 사례 대부분은 과다섭취가 원인인 경우가 많습니다."
+    }
+   ],
+   "hold": {
+    "anticoag": {
+     "s": "anticoag",
+     "q": "비타민 K가 들어 있는 영양제를 따로 복용하면 와파린의 항응고 작용이 억제되므로"
+    }
+   },
+   "plus": [
+    {
+     "k": "food",
+     "t": "한 끼라도 고르게 먹기",
+     "trait": "끼니를 자주 걸러요",
+     "s": "tired",
+     "q": "비타민과 미네랄이 충분히 들어간 균형 잡힌 식사를 하는 것이 피로를 개선하는데 도움이 됩니다."
+    },
+    {
+     "k": "habit",
+     "t": "먹는 영양제를 한자리에 모아 뒷면 비교하기",
+     "trait": "영양제를 이미 두 개 넘게 먹어요",
+     "s": "hff",
+     "q": "건강기능식품은 과다섭취뿐만 아니라 다른 의약품과 병용하여 섭취할 경우에도 이상사례가 나타날 수 있습니다."
+    },
+    {
+     "k": "habit",
+     "t": "카페인과 술로 버티지 않기",
+     "trait": "커피나 술에 기대요",
+     "s": "tired",
+     "q": "일시적으로 중추신경을 각성시켜 잠시 피로를 벗어날 수도 있지만"
+    },
+    {
+     "k": "move",
+     "t": "규칙적으로 움직이기",
+     "trait": "운동을 거의 안 해요",
+     "s": "tired",
+     "q": "규칙적인 운동으로 기본 체력을 유지해 스트레스를 극복하는 것도 좋은 방법입니다."
+    }
+   ],
+   "clinic": "손발이 저리거나 감각이 이상하면 먹던 비타민을 들고 진료를 받으세요.",
+   "say": [
+    "google-ai-mode",
+    "gpt-6-luna",
+    "gemini",
+    "google-ai-overview"
+   ],
+   "tab": "영양",
+   "shop": {
+    "warn": "많이 나온 이름이라도 이미 먹는 영양제와 겹치면 맞지 않습니다.",
+    "cited": {
+     "n": 48,
+     "m": 1
+    }
+   },
+   "ing": [
+    [
+     "1-3",
+     "비타민 D"
+    ],
+    [
+     "1-10",
+     "비타민 B6"
+    ]
+   ]
+  }
+ ],
+ "mfds": {
+  "find": "https://data.mfds.go.kr/hid/opbaa01/prdtSrchLst.do",
+  "drug": "https://data.mfds.go.kr/hid/opeaa01/drugUsjntIntkAttnMttrLst.do",
+  "dup": "https://data.mfds.go.kr/hid/opfab01/dpcnIntkIngd.do"
+ },
+ "cited": {
+  "n": 280,
+  "p": 83,
+  "m": 17
+ }
+}
