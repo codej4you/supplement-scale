@@ -16,10 +16,9 @@ export function state(W, slug, w, lens) {
   const r = row(W, slug, w), ids = W.ai.filter(a => r[a.id]), all = ids.reduce((t, a) => t + a.w, 0) || 1, b = ids.filter(a => hit(r[a.id], lens)), a = ids.filter(x => !b.includes(x)), pc = l => Math.round(l.reduce((t, x) => t + x.w, 0) / all * 100), L = LENS[lens], p = pc(b), slab = (n, c, ink) => n ? [{ t: `비중 ${n}`, h: 10 + n * .4, c, ink }] : [];
   return { a: a.map(x => x.id), b: b.map(x => x.id), pct: p, tilt: (2 * p - 100) / 100, slab: { a: slab(100 - p, '#41524e', '#f3f6ef'), b: slab(p, L.c, L.ink) } };
 }
-const J = (w, a, b) => { const n = w.charCodeAt(w.length - 1) - 44032; return w + (n >= 0 && n < 11172 && n % 28 ? a : b); };
 export function headline(W, slug, w, lens) {
-  const q = W.qs.find(q => q.slug === slug), [k, n] = count(W, slug, w, lens), when = w === W.weeks.at(-1) ? '이번 주' : day(w), what = lens === 'word' ? '식약처 기준에 없는 말을 쓴' : lens === 'drug' ? '먹는 약을 챙긴' : '공공기관 자료를 붙인';
-  return `${when} ${J(q.n, '을', '를')} 물었을 때 ${what} AI는 ${n}곳 중 ${k ? `${k}곳` : '한 곳도 없었습니다'}${k ? '입니다' : ''}`;
+  const q = W.qs.find(q => q.slug === slug), [k, n] = count(W, slug, w, lens), when = w === W.weeks.at(-1) ? '이번 주' : day(w), [yes, no] = lens === 'word' ? ['식약처 기준에 없는 말을 썼어요', '식약처 기준에 없는 말을 안 썼어요'] : lens === 'drug' ? ['먹는 약을 챙겼어요', '먹는 약을 말하지 않았어요'] : ['공공 자료를 붙였어요', '공공 자료를 안 붙였어요'];
+  return `${when} ${q.n}, AI ${n}곳 ${!k || k === n ? '모두' : `중 ${k}곳이`} ${k ? yes : no}`;
 }
 // 지난주와 견주어 달라진 답
 export function changes(W, lens = 'drug', w = W.weeks.at(-1)) {
