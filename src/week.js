@@ -6,6 +6,8 @@ export const LENS = { word: { t: '기준에 없는 말', a: '그런 말이 없�
 export const hit = (v, lens) => lens === 'word' ? v[5].length > 0 : lens === 'drug' ? !!v[0] : v[1] > 0;
 // 한 질문의 답 가운데 그 말을 쓴 답의 수
 export const word = (W, slug, id) => W.weeks.flatMap(w => Object.values(W.cell[slug]?.[w] || {})).reduce((t, v) => [t[0] + v[5].includes(id), t[1] + 1], [0, 0]);
+// 지난주보다 가장 많이 늘어난 말. 늘어난 말이 없으면 이번 주에 가장 많이 나온 말
+export function rising(W) { const [p, w] = W.weeks.slice(-2), k = (x, id, slug) => W.qs.filter(q => !slug || q.slug === slug).reduce((t, q) => t + Object.values(W.cell[q.slug]?.[x] || {}).filter(v => v[5].includes(id)).length, 0), l = WORDS.map(x => ({ w: x, was: k(p, x.id), now: k(w, x.id) })), up = l.filter(x => x.now > x.was).sort((a, b) => (b.now - b.was) - (a.now - a.was) || b.now - a.now)[0], x = up || l.sort((a, b) => b.now - a.now)[0], n = W.qs.reduce((t, q) => t + Object.keys(W.cell[q.slug]?.[w] || {}).length, 0); return { ...x, up: !!up, n, week: w, q: [...W.qs].sort((a, b) => k(w, x.w.id, b.slug) - k(w, x.w.id, a.slug))[0] }; }
 export const name = id => AI[face(id)] || id;
 const row = (W, slug, w) => W.cell[slug]?.[w] || {};
 export const count = (W, slug, w, lens) => { const v = Object.values(row(W, slug, w)); return [v.filter(x => hit(x, lens)).length, v.length]; };
