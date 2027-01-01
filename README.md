@@ -29,6 +29,24 @@
 6. **약사 쪽지**: 먹는 약이 있으면 제품 고르는 안내를 멈추고, 물어볼 말을 적은 쪽지를 줍니다.
 7. **담아 두기**: 찾은 것을 이 기기에만 저장해 두었다가 새 제품과 함께 봅니다.
 
+## 따로 열리는 주소
+
+검색이나 공유로 그 내용에 바로 들어오도록 화면마다 주소, 제목, 설명, 공유 그림을 따로 둡니다. 본문은 첫 HTML에 들어 있고 모두 `sitemap.xml`에 있습니다.
+
+| 주소 | 수 | 예 |
+|---|---|---|
+| `/t/{고민}/` | 12 | [눈 피로](https://codej4you.github.io/supplement-scale/t/eyetired/), [잠](https://codej4you.github.io/supplement-scale/t/sleep/), [혈행](https://codej4you.github.io/supplement-scale/t/flow/) |
+| `/q/{GenRank 질문}/` | 10 | [오메가3 추천해 줘](https://codej4you.github.io/supplement-scale/q/health-vitamins-best-omega3/), [루테인 영양제 추천해 줘](https://codej4you.github.io/supplement-scale/q/health-vision-best-lutein/) |
+| `/i/{원료}/` | 168 | [마리골드꽃추출물(루테인)](https://codej4you.github.io/supplement-scale/i/2-26/) |
+| `/c/{논쟁}/` | 6 | [눈](https://codej4you.github.io/supplement-scale/c/eyes/) |
+
+## 자료가 안 올 때
+
+- 검색 자료(`search.json`)를 받을 때 느림(2.5초), 시간 초과(15초), 서버 오류, 인터넷 끊김, 깨진 자료, 빈 자료를 나눠 알리고 `다시 시도` 단추를 보여 줍니다(`src/net.js`).
+- 매주 갱신 때 GenRank API가 오류를 내거나 답하지 않으면 세 번까지 다시 부르고, 그래도 안 되면 지난 자료로 배포하면서 화면에 그 사실과 자료의 주를 적습니다(`scripts/weekly.mjs`, `data/status.json`).
+- 마지막 주가 시작한 지 열흘이 지나도 새 주가 없으면 화면에 알립니다.
+- 그 주에 답하지 않은 AI는 "받은 답이 없어요", GenRank 답에 나오지 않은 고민은 "이 고민 이야기가 아직 없어요", 찾는 말이 없으면 고를 수 있는 고민을 보여 줍니다.
+
 ## 판단 원칙
 
 - 영양제에 점수나 순위를 매기지 않습니다. 도움이 될 수 있는 점과 살펴볼 점을 나란히 적습니다.
@@ -75,7 +93,7 @@ npm run verify     # 화면의 인용문이 원문과 같은지 검사
 
 - `src/pick.js` 첫 화면의 그림, 퀴즈, 저울, 영양제 카드. `src/said.js` 답에서 고민과 영양제를 함께 찾는 규칙
 - `src/score.js` 채점 규칙, `src/debate.js` 논쟁과 저울, `src/search.js` 검색, `src/find.js` 검색창과 담아 두기
-- `src/watch.js` 답에서 약과 주의를 찾는 규칙, `src/week.js` 이번 주, `src/paste.js` 내 답 달기, `src/scale.js` 두 화면이 함께 쓰는 저울
+- `src/watch.js` 답에서 약과 주의를 찾는 규칙, `src/week.js` 이번 주, `src/paste.js` 내 답 달기, `src/scale.js` 두 화면이 함께 쓰는 저울, `src/net.js` 자료 받기와 오류 안내
 - `data/cases.json` 여섯 사건, `data/search.json` 원료 자료, `data/weekly.json` 주별 자료
 - `.github/workflows/pages.yml` 매주 갱신, 시험, 배포
 - `scripts/` 자료 만들기, 빌드, 검사
