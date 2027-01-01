@@ -1,19 +1,19 @@
 // 주별 자료. GenRank API에서 새 주를 받아 약 언급과 출처 종류만 뽑아 data/weekly.json에 쌓는다.
 // 실행: GENRANK_API_KEY=... node scripts/weekly.mjs   (키가 없으면 data/raw/weekly에 받아 둔 원문으로 다시 계산)
 import { readFile, writeFile, readdir, mkdir, appendFile } from 'node:fs/promises';
-import { drugSay, packSay, whoSay } from '../src/watch.js';
+import { drugSay, packSay, whoSay, wordSay } from '../src/watch.js';
 const root = new URL('..', import.meta.url), at = p => new URL(p, root), json = async (p, d) => { try { return JSON.parse(await readFile(at(p), 'utf8')); } catch { return d; } };
-export const FIRST = '2026-11-15', QS = [['health-vitamins-best-red-ginseng', '홍삼'], ['health-vitamins-best-omega3', '오메가3'], ['health-vitamins-best-probiotics', '유산균'], ['health-vision-best-lutein', '루테인'], ['health-vitamins-best-multivitamin-2', '종합비타민'], ['health-vitamins-best-kids-supplement', '어린이 영양제'], ['health-sports-nutrition-best-creatine', '크레아틴'], ['health-sports-nutrition-best-protein-powder', '단백질'], ['supplement-brands-older-adults-ko', '중장년 영양제'], ['trusted-vitamins-supplements-ko', '믿을 만한 영양제']];
+export const FIRST = '2026-11-15', QS = [['health-vitamins-best-omega3', '오메가3'], ['health-vitamins-best-red-ginseng', '홍삼'], ['health-vitamins-best-probiotics', '유산균'], ['health-vision-best-lutein', '루테인'], ['health-vitamins-best-multivitamin-2', '종합비타민'], ['health-vitamins-best-kids-supplement', '어린이 영양제'], ['health-sports-nutrition-best-creatine', '크레아틴'], ['health-sports-nutrition-best-protein-powder', '단백질'], ['supplement-brands-older-adults-ko', '중장년 영양제'], ['trusted-vitamins-supplements-ko', '믿을 만한 영양제']];
 const KEY = process.env.GENRANK_API_KEY, API = 'https://www.genrank.com/api/v2', GAP = +process.env.GAP_MS || 7000, short = m => m.split('/').pop();
 async function get(path) {
   for (let i = 0; i < 3; i++) { const r = await fetch(API + path, { headers: { Authorization: `Bearer ${KEY}` } }); await new Promise(ok => setTimeout(ok, GAP)); if (r.ok) return r.json(); if (r.status === 404) return null; if (r.status !== 429 && r.status < 500) throw new Error(`${path.split('?')[0]} ${r.status}`); await new Promise(ok => setTimeout(ok, Math.min(90, +r.headers.get('retry-after') || 20) * 1000)); }
   throw new Error(`${path.split('?')[0]} 응답 없음`);
 }
-// 답 하나에서 남기는 것: 약을 말한 문장 하나, 공공 자료 수, 전체 자료 수, 조심할 사람과 포장 표시를 말했는지
+// 답 하나에서 남기는 것: 약을 말한 문장 하나, 공공 자료 수, 전체 자료 수, 조심할 사람과 포장 표시를 말했는지, 기준에 없는 말
 const mask = (t, names) => names.reduce((s, n) => s.replaceAll(n, '[브랜드]'), t), clip = s => s.length > 150 ? s.slice(0, 148).replace(/\s\S*$/, '') + ' …' : s;
 // 제품 이름이 섞인 긴 문장은 약을 말한 마디부터만 남긴다
 const GEN = /홍삼|오메가|루테인|유산균|비타민|건강|영양|칼슘|마그네슘|크레아틴|단백|프로틴|키즈|어린이|임산부|제품|브랜드/, tail = (s, names) => { const w = names.flatMap(n => n.replace(/\(.*?\)/g, ' ').split(/\s+/)).filter(x => x.length > 2 && !GEN.test(x)); if (!w.some(x => s.includes(x))) return s; let p = s.split(/(?<=[,，])\s*/); while (p.length > 1 && drugSay(p.slice(1).join(' ')).length) p = p.slice(1); return p.join(' '); };
-export function cell(r, names = []) { const f = drugSay(r.response_text)[0], d = f && tail(f, names), c = r.citations || []; return [d ? clip(mask(d.replace(/\s*(\[\d+\]\s*)+/g, ' ').replace(/\s*\(\s*\)/g, '').trim(), names)) : 0, c.filter(x => x.type === 'public').length, c.length, +!!whoSay(r.response_text).length, +!!packSay(r.response_text).length]; }
+export function cell(r, names = []) { const f = drugSay(r.response_text)[0], d = f && tail(f, names), c = r.citations || []; return [d ? clip(mask(d.replace(/\s*(\[\d+\]\s*)+/g, ' ').replace(/\s*\(\s*\)/g, '').trim(), names)) : 0, c.filter(x => x.type === 'public').length, c.length, +!!whoSay(r.response_text).length, +!!packSay(r.response_text).length, wordSay(r.response_text)]; }
 export function put(W, j) {
   const names = (j.entities || []).map(e => e.name).filter(n => n.length > 1 && !/^(홍삼|오메가|루테인|유산균)/.test(n)).sort((a, b) => b.length - a.length), row = {};
   for (const r of j.responses || []) if (r.status === 'ok' && W.ai.some(a => a.id === short(r.model_id))) row[short(r.model_id)] = cell(r, names);
@@ -32,7 +32,7 @@ async function main() {
   } else for (const f of (await readdir(at('data/raw/weekly/'))).sort()) put(W, await json('data/raw/weekly/' + f));
   const last = W.weeks.at(-1), src = KEY ? (fresh.length || !W.all[last] ? await get(`/sources?language=ko&scope=national&limit=1&week=${last}`) : null) : await json('data/raw/weekly_sources.json', null), pb = src?.types?.find(t => t.type === 'public');
   if (pb && src.week_start === last) W.all = { [last]: [pb.by_model.reduce((t, m) => t + m.responses, 0), pb.by_model.reduce((t, m) => t + m.answers, 0)] };
-  const all = Object.values(W.cell).flatMap(x => Object.values(x)).flatMap(x => Object.values(x)), n = f => all.filter(f).length; W.base = { n: all.length, drug: n(v => v[0]), pub: n(v => v[1]), who: n(v => v[3]), pack: n(v => v[4]) };
+  const all = Object.values(W.cell).flatMap(x => Object.values(x)).flatMap(x => Object.values(x)), n = f => all.filter(f).length; W.base = { n: all.length, drug: n(v => v[0]), pub: n(v => v[1]), who: n(v => v[3]), pack: n(v => v[4]), word: n(v => v[5].length) };
   if (JSON.stringify(W) === JSON.stringify(old)) return; W.made = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   await writeFile(at('data/weekly.json'), JSON.stringify(W)); console.log(`${W.weeks.length}주, 질문 ${W.qs.length}개 저장`); if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'changed=1\n');
 }
