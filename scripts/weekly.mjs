@@ -38,4 +38,8 @@ async function main() {
   if (JSON.stringify(W) === was) return; W.made = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   await writeFile(at('data/weekly.json'), JSON.stringify(W)); console.log(`${W.weeks.length}주, 질문 ${W.qs.length}개 저장`); if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'changed=1\n');
 }
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) await main();
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
+  // 새 주를 받지 못하면 지난 자료로 계속 배포하고, 화면에 그 사실을 적는다(data/status.json)
+  const at2 = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), mark = o => writeFile(at('data/status.json'), JSON.stringify({ at: at2, ...o }));
+  try { await main(); if (KEY) await mark({ ok: true }); } catch (e) { if (!KEY) throw e; await mark({ ok: false }); console.log(`::warning::GenRank 새 자료를 받지 못했습니다: ${e.message}`); }
+}
