@@ -2,6 +2,7 @@
 import { WORDS, drugSay, hardSay, packSay, whoSay, wordSay } from './watch.js';
 import { esc } from './view.js';
 import { move, scaleSVG } from './scale.js';
+import { getJSON } from './net.js';
 export const CHECKS = [['drug', '먹는 약'], ['who', '조심할 사람'], ['pub', '공공 자료'], ['pack', '포장 표시']];
 const COL = { drug: ['#a33a22', '#fff3ea'], who: ['#41524e', '#f3f6ef'], pub: ['#dcae55', '#2c1d03'], pack: ['#a9babf', '#10242a'] };
 const hosts = t => [...new Set([...t.matchAll(/(?:https?:\/\/|www\.|\()((?:[a-z0-9-]+\.)+[a-z]{2,})/gi)].map(m => m[1].toLowerCase().replace(/^(www|m)\./, '')))];
@@ -28,7 +29,7 @@ export const state = r => { const s = k => CHECKS.filter(([id]) => r.on[id] === 
 export const EMPTY = { a: [], b: [], slab: { a: [], b: [] }, tilt: 0 };
 const words = r => r.word.length ? `<section class="card wide" id="words"><h2 class="ih" tabindex="-1">식약처 기준에 없는 말 ${r.word.length}개</h2><ul class="vs">${r.word.map(w => `<li><div><small>AI가 한 말</small><b>${w.id}</b></div><div><small>기준이 적은 말</small><b>“${w.see}”</b></div></li>`).join('')}</ul><p class="note">틀린 말이라는 뜻은 아니에요. 포장 뒷면에서 오른쪽 말을 찾아보세요.</p><details class="det"><summary>자세히 보기</summary>${r.word.map(w => `<p><b>${w.id}</b> ${w.say}</p>`).join('')}<p>‘건강기능식품의 기준 및 규격’ 전문에서 찾았습니다.</p></details></section>` : '';
 export function view(r, W, up = '../') {
-  const n = CHECKS.filter(([id]) => r.on[id]).length, q = ask(r), pc = k => `GenRank가 모은 영양제 답 ${W.base.n}개 중 ${W.base[k]}개에는 있었습니다.`;
+  const n = CHECKS.filter(([id]) => r.on[id]).length, q = ask(r), pc = k => `GenRank가 모은 영양제 답 ${W.base.n}개 중 ${W.base[k]}개에는 있었습니다. <a href="${up}week/">주별로 보기</a>`;
   return `${words(r)}<section class="card wide"><h2 class="ih" tabindex="-1">${n === 4 ? '네 가지 말이 모두 들어 있습니다' : !n ? '네 가지 말이 모두 빠져 있습니다' : `네 가지 중 ${4 - n}가지가 빠져 있습니다`}</h2><ul class="marks">${CHECKS.map(([id, t]) => `<li class="${r.on[id] ? 'y' : 'n'}"><i aria-hidden="true">${r.on[id] ? '✓' : '!'}</i><span>${t}</span><small>${r.on[id] ? '있음' : '빠짐'}</small></li>`).join('')}</ul><details class="det"><summary>자세히 보기</summary><ul class="chks">${CHECKS.map(([id, t]) => `<li class="${r.on[id] ? 'y' : 'n'}"><h3>${t}</h3><p>${r.on[id] ? (id === 'pub' ? `공공기관 주소가 있습니다: ${esc(r.q.pub)}` : `“${esc(r.q[id])}”`) : id === 'pub' ? (r.links ? `주소 ${r.links}개 가운데 공공기관 주소를 찾지 못했습니다.` : '주소가 없습니다. 답 아래 출처까지 함께 복사했는지 확인해 주세요.') : NO[id]}</p><small>${pc(id)}</small></li>`).join('')}</ul>${r.hard.length ? `<div class="dis"><b>한 번 더 의심할 말</b>${r.hard.slice(0, 3).map(s => `<p>“${esc(s)}”</p>`).join('')}<p>건강기능식품은 약이 아니며, 누구에게나 맞는다고 말할 수 없습니다.</p></div>` : ''}</details></section>
 ${q ? `<section class="card wide" id="slip"><h2 class="ih">빠진 것을 AI에게 다시 물어보세요</h2><button class="btn" type="button" id="cp">질문 복사</button><details class="det"><summary>질문 보기</summary><p class="slip pre">${esc(q)}</p><p class="note">약 이름을 AI에게 적고 싶지 않다면 이 질문을 약사에게 보여 주세요.</p></details></section>` : ''}
 ${r.ing.length ? `<section class="card wide"><details class="fold"><summary><h2 class="ih">답에 나온 원료의 공식 문구</h2></summary><ul class="rows2">${r.ing.map(({ x, k }) => { const c = x.c.filter(l => /약|치료제|질환|임산부|알레르기|흡연/.test(l)).slice(0, 2); return `<li><a href="${up}?q=${encodeURIComponent(k)}">${esc(k)}</a><p>${esc(x.fn[0])}</p>${c.length ? c.map(l => `<p class="mine">주의: “${esc(l)}”</p>`).join('') : '<small>공전의 주의사항에서 약이나 조심할 사람 문구를 찾지 못했습니다. 안전하다는 뜻은 아닙니다.</small>'}</li>`; }).join('')}</ul></details></section>` : ''}
@@ -40,7 +41,7 @@ if (typeof document !== 'undefined' && document.body?.dataset.page === 'paste') 
   $('.stage').innerHTML = scaleSVG(EMPTY);
   async function run() {
     const t = box.value.trim(); if (t.length < 20) { msg.textContent = '답을 20자 넘게 붙여 넣어 주세요.'; box.focus(); return; }
-    msg.textContent = ''; try { S ||= await fetch('../search.json?v=' + document.body.dataset.v).then(r => { if (!r.ok) throw 0; return r.json(); }); } catch { msg.textContent = '자료를 받지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'; return; }
+    msg.textContent = S ? '' : '자료를 펼치는 중이에요.'; try { S ||= await getJSON('../search.json?v=' + document.body.dataset.v, { ok: j => j.ing?.length, onSlow: t => msg.textContent = t }); } catch (e) { msg.textContent = e.message; return; } msg.textContent = '';
     const r = check(t, S, W); const st = state(r); move($('.arena'), st); $('#na').textContent = st.slab.a.length; $('#nb').textContent = st.slab.b.length; out.innerHTML = `<div class="wrap res">${view(r, W)}</div>`; out.hidden = false;
     if (matchMedia('(max-width:899px)').matches) $('.stage').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); out.querySelector('h2').focus({ preventScroll: true });
   }
