@@ -97,3 +97,7 @@ dialog{width:100%;max-width:none;margin:auto 0 0;max-height:82svh;border-radius:
 @media(min-width:900px){.weekp .bench>.wrap,.pastep .bench>.wrap{display:block}.weekp .bench .top,.pastep .bench .top{padding-bottom:14px}.pastep .ask{max-width:none}}
 .mineq{display:block;margin-top:14px;padding:13px 16px;border:1px dashed var(--mute);border-radius:4px;text-align:center;text-decoration:none}.mineq b{text-decoration:underline;text-underline-offset:4px}.on .mineq{display:none}
 @media(max-width:350px){.top{gap:6px}.top .logo,.top h1{font-size:19px}.top nav{gap:0;font-size:14px}.top nav a,.top nav button{padding:12px 4px;min-width:0}}
+
+.vs{margin:18px 0;max-width:860px}.vs li{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.vs small{display:block;color:var(--mute);font-size:15px}.vs b{font:800 24px/1.35 var(--dis);word-break:keep-all}.vs li>div:first-child b{color:var(--red)}.vs p{grid-column:1/-1;margin:4px 0 0}.says q{font-weight:600;quotes:'‘' '’';margin-right:6px}
+@media(max-width:599px){.vs li{gap:4px 14px}.vs b{font-size:20px}}
+.lens{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}@media(max-width:599px){.lens{grid-template-columns:1.25fr 1fr 1fr}.lens button{padding-left:4px;padding-right:4px}}
