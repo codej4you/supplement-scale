@@ -30,7 +30,7 @@ document.addEventListener('pointerdown', e => { if (!form.contains(e.target)) cl
 $('#clr').addEventListener('click', () => { box.value = ''; $('#clr').hidden = true; leave(); box.focus(); });
 document.addEventListener('click', e => {
   if (e.target.closest('#found [data-again]')) return show(box.value, false);
-  if (e.metaKey || e.ctrlKey || e.shiftKey) return; const a = e.target.closest('a.q'); if (a && found) { e.preventDefault(); show(new URL(a.href).searchParams.get('q')); return; }
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return; const a = e.target.closest('a.q'), aq = a && new URL(a.href).searchParams.get('q'); if (aq && found) { e.preventDefault(); show(aq); return; } // ?q= 이 없는 칩은 그 주소로 그냥 간다
   if (e.target.closest('.tabs a, a[data-id], .logo a') && found && !found.hidden) leave();
   const kp = e.target.closest('[data-keep]'); if (kp) { const l = saved().filter(x => x !== box.value); const ok = save(kp.dataset.keep === 'on' ? [box.value, ...l] : l); if (ok) $('#keep').innerHTML = keepCard(box.value); else kp.textContent = '이 브라우저에서는 담을 수 없습니다'; return; }
   const b = e.target.closest('[data-copy]'); if (b) { const t = $('#slip p').textContent; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => b.textContent = '복사했어요').catch(() => { const r = document.createRange(); r.selectNodeContents($('#slip p')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = '쪽지를 선택했어요. 직접 복사해 주세요'; }); }

@@ -1,0 +1,1 @@
+{ "name": "영양제 저울", "short_name": "영양제 저울", "description": "부모님 영양제 사려는 자녀를 위한 서비스", "lang": "ko", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#cfdcd2", "theme_color": "#cfdcd2", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
