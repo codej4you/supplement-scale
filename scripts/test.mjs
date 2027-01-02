@@ -81,3 +81,4 @@ test('휴대폰: 모든 화면에 아래쪽 바로 가기와 휴대폰 스타일
   const h = await rd('docs/index.html'); assert.ok(/class="agel">.*?genrank\.com\/ko-kr\/q\/supplement-brands-older-adults-ko/s.test(h)); assert.ok((await rd('docs/phone.css')).includes('safe-area-inset-bottom')); JSON.parse(await rd('docs/manifest.webmanifest'));
 });
 test('첫 화면의 살 때 확인할 것 칩은 검색이 가로채지 않는다', async () => { const s = await rd('src/find.js'); assert.ok(s.includes('if (aq && found)') && !s.includes('if (a && found)')); });
+test('알약 색은 맞혀 보기와 카드에서 같고, 휴대폰 바탕색이 글자를 가리지 않는다', async () => { const s = await rd('src/pick.js'), p = await rd('docs/phone.css'); assert.equal((s.match(/tint\(P, /g) || []).length, 2); assert.ok(!/body \{[^}]*background/.test(p)); });
