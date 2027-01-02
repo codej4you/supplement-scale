@@ -20,6 +20,17 @@
 
 숫자는 `data/weekly.json`에서 계산하며, 새 주가 쌓이면 화면의 문장도 함께 바뀝니다.
 
+### 부모님 나이를 말하면 답이 바뀝니다
+
+![나이를 말하지 않은 질문과 중장년이라고 말한 질문의 답 비교](src/og/age.jpg)
+
+나이를 말하지 않은 질문과 "중장년층"이라고 말한 질문의 답을 42개씩 견줬습니다(`src/age.js`, 화면 `/age/`).
+
+- 코엔자임Q10이 나온 답이 5%에서 57%로 늘었습니다. 식약처 자료에서 혈압약, 피 묽게 하는 약과 함께 먹기 전에 물어볼 원료입니다.
+- 같은 질문을 미국에서 물으면 비타민B12가 나온 답이 95%(21개 중 20개), 한국은 17%(42개 중 7개)입니다.
+- GenRank API에는 나이 값이 없어서, 질문 문장에 나이가 들어간 질문을 골라 썼습니다. 질문의 다른 말도 조금씩 달라 차이가 모두 나이 때문이라고 볼 수는 없습니다. 미국과 일본은 측정하는 AI와 때가 달라 합치지 않고 나란히만 놓습니다.
+- 철분은 "중장년은 철분을 뺀 제품을 고르라"는 말이 많아, 권한 것처럼 보이지 않게 비교에서 뺐습니다.
+
 ## 할 수 있는 일
 
 1. **세 걸음으로 고르기** (첫 화면): 고민을 누르고, 인정받은 쪽이나 AI가 더 자주 꺼낸 쪽을 맞혀 보고(이어서 풀면 문제가 바뀝니다), 저울 아래 비교표에서 영양제마다 **AI 말 → 식약처 문구 → 살필 점**을 한 줄로 견줍니다. 한 줄을 누르면 관계 그림이 열립니다. 살 때 볼 쪽지로 보내거나 담아 둘 수 있습니다.
@@ -89,17 +100,19 @@ cd docs && python3 -m http.server 8940
 | 경로 | 쓰는 곳 |
 |---|---|
 | `GET /api/v2/questions/{slug}/results?language=ko&week=` | 논쟁의 답변 원문(`scripts/pull.mjs`)과 주별 기준에 없는 말, 약 언급, 출처 종류(`scripts/weekly.mjs`) |
-| `GET /api/v2/runs?language=ko` | 측정이 `completed`로 끝난 주만 골라 받기 |
+| `GET /api/v2/questions/{slug}/results?language=en`, `language=ja` | 미국과 일본에서 같은 질문을 물은 답(`scripts/ages.mjs`) |
+| `GET /api/v2/runs?language=ko`, `en`, `ja` | 측정이 끝난 주만 골라 받기 |
 | `GET /api/v2/models?language=ko` | 지금 쓰는 AI와 비중. 저울이 이 비중만큼 기웁니다 |
 | `GET /api/v2/sources?language=ko&scope=national` | 영양제 답과 한국어 답 전체의 공공 자료 비율 견주기 |
 
 ```sh
 GENRANK_API_KEY=... node scripts/pull.mjs 2026-12-27 2026-12-20
 GENRANK_API_KEY=... node scripts/weekly.mjs   # 새로 끝난 주만 받아 data/weekly.json에 쌓기
+GENRANK_API_KEY=... node scripts/ages.mjs     # 나이를 말한 질문, 미국·일본의 같은 질문을 data/age.json에 쌓기
 npm run verify     # 화면의 인용문이 원문과 같은지 검사
 ```
 
-키는 환경 변수로만 받습니다. 받은 원문(`data/raw/`)은 저장소에 올리지 않으므로, 원문이 없으면 `verify`는 대조를 건너뜁니다. `이번 주` 화면은 GitHub Actions가 매주 월요일 오전 9시에 새 주를 받아 시험을 통과하면 다시 배포합니다(저장소 비밀 값 `GENRANK_API_KEY`가 있을 때). 한 번에 API를 13회쯤 부릅니다. 논쟁 여섯 개는 사람이 편을 나누는 자료라 자동으로 바뀌지 않습니다.
+키는 환경 변수로만 받습니다. 받은 원문(`data/raw/`)은 저장소에 올리지 않으므로, 원문이 없으면 `verify`는 대조를 건너뜁니다. `이번 주` 화면은 GitHub Actions가 매주 월요일 오전 9시에 새 주를 받아 시험을 통과하면 다시 배포합니다(저장소 비밀 값 `GENRANK_API_KEY`가 있을 때). 한 번에 API를 20회쯤 부릅니다. 논쟁 여섯 개는 사람이 편을 나누는 자료라 자동으로 바뀌지 않습니다.
 
 ## 구조
 
