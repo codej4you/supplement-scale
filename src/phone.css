@@ -27,7 +27,11 @@
 .dock svg { width: 26px; height: 26px; }
 .dock a[aria-current] { color: var(--red); }
 .dock a:active { background: #e4ebe2; }
-body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); background: var(--desk2); }
+footer { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+
+/* 짧은 화면에서도 저울 바탕이 끝까지 차고, 아래 안내는 내려야 보인다 */
+.pickp main { display: flex; flex-direction: column; min-height: 100svh; }
+.pickp main > .bench { flex: 1; }
 .top nav a { display: none; }
 
 /* 고민 그림은 한 줄에 셋. 12개와 부모님 약까지 스크롤 없이 보인다 */
@@ -50,3 +54,8 @@ body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); background: var
   .rel { gap: 0 8px; }
   .rel .ver { font-size: 17px; }
 }
+
+/* 맞혀 보기: 두 알약이 화면 가운데를 채운다 */
+#duel { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+#duel button { min-height: clamp(220px, 40svh, 360px); }
+#duel button svg { width: min(100%, 118px); height: clamp(122px, 19svh, 162px); }
