@@ -71,3 +71,13 @@ test('나이별 비교: 이름만 세고, 화면의 비율이 자료와 같다',
   for (const k of ['old', 'kid']) for (const x of AG.shift(A, k)) { assert.ok(x.a[1] >= 36 && x.b[1] >= 36, x.n); assert.ok(h.includes(`${AG.pct(x.a)}% → <strong>${AG.pct(x.b)}%</strong>`), x.n); assert.ok(h.includes(`href="../i/${x.id}/"`)); }
   assert.ok(AG.lands(A).length === 3 && h.includes('class="lands"')); for (const L of AG.lands(A)) assert.ok(h.includes(`답 ${L.k}개`), L.n); assert.ok(h.includes('나이 때문이라고 볼 수는 없습니다') && h.includes('출처: GenRank.com')); assert.ok(!/undefined|NaN/.test(h)); assert.ok((await rd('docs/index.html')).includes('href="./age/"')); assert.ok((await rd('docs/sitemap.xml')).includes('/age/</loc>'));
 });
+test('살 때 확인 세 가지와 다시 물어볼 질문: 고른 약이 들어가고 부모님과 상관없는 사람은 뺀다', async () => {
+  const { TILES, todo, card } = await import('../src/pick.js'), { question } = await import('../src/ask.js'), h = await rd('docs/index.html'), P = JSON.parse(h.match(/id="pick">(.*?)<\/script>/s)[1]), o = P.top.flow.ok.find(i => P.ing[i].s === '오메가3');
+  for (const [t] of TILES) for (const i of [...P.top[t].ok, ...P.top[t].ex]) { const l = todo(P.ing[i], t, []); assert.equal(l.length, 3); assert.ok(!/undefined|임산부|어린이/.test(l.join()), t + i); }
+  assert.ok(todo(P.ing[o], 'flow', ['혈압약'])[1].includes('<b>혈압약</b>')); assert.ok(card(P, o, 'flow', './', [], false, [0]).includes('1/3')); assert.ok(question('70대', ['혈압약'], '코엔자임Q10').startsWith('부모님이 70대이고 혈압약을 드세요.')); assert.ok(question('60대', ['진통제'], '오메가3').includes('진통제를 드세요. 오메가3을')); assert.ok(!question('60대', [], '홍삼').includes('undefined'));
+});
+test('휴대폰: 모든 화면에 아래쪽 바로 가기와 휴대폰 스타일이 있고, 첫 화면 숫자 옆에 GenRank 질문 링크가 있다', async () => {
+  for (const [p, k] of [['', ''], ['age/', 'age'], ['paste/', 'paste'], ['week/', 'week'], ['t/flow/', ''], ['q/health-vitamins-best-omega3/', 'week'], ['i/2-26/', null]]) { const h = await rd(`docs/${p}index.html`); assert.ok(h.includes('class="dock"') && h.includes('phone.css') && h.includes('manifest.webmanifest'), p); assert.equal((h.match(/data-dock="\w*" aria-current="page"/g) || []).join(), k === null ? '' : `data-dock="${k}" aria-current="page"`, p); }
+  const h = await rd('docs/index.html'); assert.ok(/class="agel">.*?genrank\.com\/ko-kr\/q\/supplement-brands-older-adults-ko/s.test(h)); assert.ok((await rd('docs/phone.css')).includes('safe-area-inset-bottom')); JSON.parse(await rd('docs/manifest.webmanifest'));
+});
+test('첫 화면의 살 때 확인할 것 칩은 검색이 가로채지 않는다', async () => { const s = await rd('src/find.js'); assert.ok(s.includes('if (aq && found)') && !s.includes('if (a && found)')); });
