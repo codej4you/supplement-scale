@@ -59,3 +59,9 @@ test('자료 받기: 느림, 시간 초과, 서버 오류, 끊김, 깨진 자료
   const t = d => Date.parse(d + 'T12:00:00+09:00'); assert.ok(!late('2026-12-27', t('2027-01-04'))); assert.ok(late('2026-12-27', t('2027-01-07')));
 });
 test('그 주에 답이 없으면 없다고 말한다', () => { const X = structuredClone(W), q = X.qs[0], [a] = X.ai; delete X.cell[q.slug][last][a.id]; assert.ok(K.said(X, q.slug, last, 'word').includes('이 주에는 받은 답이 없어요')); X.cell[q.slug][last] = {}; assert.ok(K.headline(X, q.slug, last, 'word').includes('아직 없어요')); });
+test('관계 그림과 비교표: 결론이 AI 말과 식약처 문구 둘로만 정해지고, 고른 약이 표시된다', async () => {
+  const { TILES, note, relation, table, verdict, warn, said } = await import('../src/pick.js'), h = await rd('docs/index.html'), P = JSON.parse(h.match(/id="pick">(.*?)<\/script>/s)[1]); assert.equal(new Set([[1, 1], [0, 1], [1, 0], [0, 0]].map(([n, on]) => verdict(n, on))).size, 4);
+  for (const [t] of TILES) { const page = await rd(`docs/t/${t}/index.html`), l = [...P.top[t].ok, ...P.top[t].ex]; assert.equal(page.match(/class="cmp /g).length, l.length, t); for (const i of l) { const on = P.top[t].ok.includes(i), r = relation(P, i, t); assert.ok(r.includes(verdict(said(P, t, i), on)), t + i); assert.ok(r.includes('좋은 점') && r.includes('살필 점') && r.includes('GenRank.com')); assert.ok(!/undefined|NaN/.test(r + table(P, t, P.meds))); } }
+  const o = P.top.flow.ok.find(i => P.ing[i].s === '오메가3'); assert.ok(relation(P, o, 'flow', ['혈압약']).includes('class="hit"')); assert.ok(!relation(P, o, 'flow').includes('class="hit"')); assert.ok(note(P, o, 'flow', ['혈압약']).includes('부모님이 드시는 혈압약')); assert.ok(warn(P, 'flow', ['혈압약']).includes('오메가3')); assert.ok(warn(P, 'immune', ['갑상선약']).includes('안전하다는 뜻은 아니에요')); assert.equal(warn(P, 'flow', []), '');
+  for (const m of P.meds) assert.ok(Object.values(P.ing).some(x => x.m.includes(m)), m); assert.ok(h.includes('부모님 영양제 사려는 자녀를 위한 서비스'));
+});
