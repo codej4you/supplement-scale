@@ -14,7 +14,7 @@ export const ITEMS = [
   ['2-51', '유산균', /유산균|프로바이오틱스/, /probiotic/i, /乳酸菌|ビフィズス/],
   ['1-12', '비타민B12', /B\s?-?12/i, /\bB-?\s?12\b/i, /B12/],
   ['1-18', '아연', /아연/, /\bzinc\b/i, /亜鉛/],
-  ['1-17', '철분', /철분|(?<![가-힣])철(?=\s*[,·(])/, /\biron\b/i, /鉄分|(?<![ァ-ヶ一-龠])鉄(?=[、・(（])/],
+  // 철분은 넣지 않는다. 중장년 질문에서는 '철분을 뺀 제품을 고르라'는 말이 대부분이라 권한 것처럼 보인다
 ];
 export const ASK = { none: 'trusted-vitamins-supplements-ko', old: 'supplement-brands-older-adults-ko', kid: 'health-vitamins-best-kids-supplement' };
 export const LAND = [['ko', '한국', ASK.old], ['en', '미국', 'supplement-brands-older-adults'], ['ja', '일본', 'supplement-brands-older-adults-ja']];
@@ -31,6 +31,6 @@ export function shiftView(A, who, up, meds) { const l = shift(A, who), big = l.s
   return `<ul class="ages">${big.map(x => row(x, up, meds)).join('')}</ul>${up1 && who === 'old' ? `<p class="agew"><b>${up1.n}</b>, 드시는 약이 있다면 먼저 물어보세요 <span>${meds[up1.id].slice(0, 2).join(', ')}</span></p>` : ''}<details class="det"><summary>나머지 ${l.length - 5}가지 보기</summary><ul class="ages">${l.slice(5).map(x => row(x, up, meds)).join('')}</ul></details>`; }
 // 나라마다 같은 질문. 답이 3개보다 적은 나라는 뺀다
 export const lands = A => LAND.map(([lang, n, slug]) => ({ lang, n, slug, s: share(A.q[slug]), k: Object.values(A.q[slug] || {}).flatMap(w => Object.values(w)).length })).filter(x => x.k >= 3);
-export function landView(A) { const L = lands(A); if (L.length < 2) return ''; const gap = id => { const p = L.map(x => pct(x.s[id])); return Math.max(...p) - Math.min(...p); }, l = [...ITEMS].sort((x, y) => gap(y[0]) - gap(x[0])).slice(0, 6);
-  return `<table class="lands"><thead><tr><th scope="col">영양제</th>${L.map(x => `<th scope="col">${x.n}<small>답 ${x.k}개</small></th>`).join('')}</tr></thead><tbody>${l.map(([id, n]) => `<tr><th scope="row">${n}</th>${L.map(x => `<td><i style="--p:${pct(x.s[id])}"></i><span>${pct(x.s[id])}%</span></td>`).join('')}</tr>`).join('')}</tbody></table><p class="dsrc">출처: GenRank.com ${L.map(x => `<a href="${nation(x.lang)}${x.slug}">${x.n} 질문</a>`).join(', ')}</p>`; }
+export function landView(A) { const L = lands(A); if (L.length < 2) return ''; const gap = id => { const p = L.map(x => pct(x.s[id])); return Math.max(...p) - Math.min(...p); }, l = [...ITEMS].sort((x, y) => gap(y[0]) - gap(x[0])).slice(0, 6), t0 = l[0], by = [...L].sort((a, b) => pct(b.s[t0[0]]) - pct(a.s[t0[0]]));
+  return `<p class="agew"><b>${t0[1]}</b>, ${by[0].n} AI는 ${pct(by[0].s[t0[0]])}%, ${L[0].n === by[0].n ? by.at(-1).n : L[0].n} AI는 ${pct((L[0].n === by[0].n ? by.at(-1) : L[0]).s[t0[0]])}%</p><table class="lands"><thead><tr><th scope="col">영양제</th>${L.map(x => `<th scope="col">${x.n}<small>답 ${x.k}개</small></th>`).join('')}</tr></thead><tbody>${l.map(([id, n]) => `<tr><th scope="row">${n}</th>${L.map(x => `<td><i style="--p:${pct(x.s[id])}"></i><span>${pct(x.s[id])}%</span></td>`).join('')}</tr>`).join('')}</tbody></table><p class="dsrc">출처: GenRank.com ${L.map(x => `<a href="${nation(x.lang)}${x.slug}">${x.n} 질문</a>`).join(', ')}</p>`; }
 export const teaser = (A, up) => { const x = shift(A, 'old')[0]; return `<a class="agel" href="${up}age/"><span>부모님 나이를 말하면 AI 답이 바뀌어요</span><b>${x.n} ${pct(x.a)}% → ${pct(x.b)}%</b></a>`; };
