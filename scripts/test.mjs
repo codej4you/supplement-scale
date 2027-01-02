@@ -67,7 +67,7 @@ test('관계 그림과 비교표: 결론이 AI 말과 식약처 문구 둘로만
 });
 test('나이별 비교: 이름만 세고, 화면의 비율이 자료와 같다', async () => {
   const AG = await import('../src/age.js'), A = JSON.parse(await rd('data/age.json')), h = await rd('docs/age/index.html');
-  assert.deepEqual(AG.names('코큐텐과 비타민 D3, 오메가-3. [칼슘](https://a.kr/철분)'), ['2-9', '1-15', '2-16', '1-3']); assert.deepEqual(AG.names('Look for iron-free, vitamin D, B-12 and CoQ10', 'en'), ['2-9', '1-3', '1-12', '1-17']); assert.deepEqual(AG.names('DHA、ビタミンD、鉄、コエンザイムQ10', 'ja'), ['2-9', '2-16', '1-3', '1-17']); assert.deepEqual(AG.names('environment and ironic', 'en'), []);
+  assert.deepEqual(AG.names('코큐텐과 비타민 D3, 오메가-3. [칼슘](https://a.kr/철분)'), ['2-9', '1-15', '2-16', '1-3']); assert.deepEqual(AG.names('Look for iron-free, vitamin D, B-12 and CoQ10', 'en'), ['2-9', '1-3', '1-12']); assert.deepEqual(AG.names('DHA、ビタミンD、鉄、コエンザイムQ10', 'ja'), ['2-9', '2-16', '1-3']); assert.deepEqual(AG.names('environment and ironic', 'en'), []);
   for (const k of ['old', 'kid']) for (const x of AG.shift(A, k)) { assert.ok(x.a[1] >= 36 && x.b[1] >= 36, x.n); assert.ok(h.includes(`${AG.pct(x.a)}% → <strong>${AG.pct(x.b)}%</strong>`), x.n); assert.ok(h.includes(`href="../i/${x.id}/"`)); }
-  assert.ok(h.includes('나이 때문이라고 볼 수는 없습니다') && h.includes('출처: GenRank.com')); assert.ok(!/undefined|NaN/.test(h)); assert.ok((await rd('docs/index.html')).includes('href="./age/"')); assert.ok((await rd('docs/sitemap.xml')).includes('/age/</loc>'));
+  assert.ok(AG.lands(A).length === 3 && h.includes('class="lands"')); for (const L of AG.lands(A)) assert.ok(h.includes(`답 ${L.k}개`), L.n); assert.ok(h.includes('나이 때문이라고 볼 수는 없습니다') && h.includes('출처: GenRank.com')); assert.ok(!/undefined|NaN/.test(h)); assert.ok((await rd('docs/index.html')).includes('href="./age/"')); assert.ok((await rd('docs/sitemap.xml')).includes('/age/</loc>'));
 });
