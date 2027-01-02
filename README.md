@@ -5,6 +5,7 @@
 ![휴대폰 화면 세 장: 고민 고르기, 관계 그림과 살 때 확인 세 가지, 나이를 넣은 질문](src/phone.jpg)
 
 - 서비스: https://codej4you.github.io/supplement-scale/
+- 1분 영상: https://www.youtube.com/watch?v=emZ2hbSoOBo
 - 데이터 출처: GenRank.com, 식품의약품안전처, 식품안전나라, 한국소비자원, 질병관리청, 보건복지부
 
 ## GenRank 데이터에서 찾은 것
